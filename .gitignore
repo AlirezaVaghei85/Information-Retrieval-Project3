@@ -1,0 +1,5 @@
+project3_venv/
+*.pkl
+*.pyc
+__pycache__/
+logs/

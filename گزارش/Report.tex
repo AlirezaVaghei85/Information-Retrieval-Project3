@@ -1,0 +1,163 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage[utf8]{inputenc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+
+\title{
+\vspace{-3cm} % Adjust vertical space to control the position
+  \includegraphics[width=0.15\textwidth]{logo_birjand.png}\\[1cm] 
+گزارش پروژه بازیابی اطلاعات}
+
+\author{نام دانشجو علیرضا واقعی \qquad شماره دانشجویی ۴۰۳۱۲۲۶۱۱۴}
+\date{}
+
+
+\usepackage{xepersian}
+\settextfont[Path=./, UprightFont=Niloofar.ttf,BoldFont=NiloofarBd.ttf]{Niloofar} 
+
+
+\begin{document}
+
+\maketitle
+
+۱. تحلیل کیفی: من برای ساخت بردار وزن ابتدا یک فهرست معکوس ایجاد کردم و سپس برای تک تک داکیومنت ها بر اساس هر ترم و کوئری یک وزن اختصاص دادم \\
+همچنین برای ساخت بردار نرمال امدم تمام وزن های داکیومنت هارا با هم جمع کردم و تقسیم بر اندازه داکیومنت کردم \\
+در نهایت با پیمایش رو تک تک اکیومنت ها آمدم شباهت کسینوسی را حساب کردم و با مرتب سازی آن ده تایی که بیشترین شباهت را داشتند را چاپ کردم \\ [0.5cm]
+۲. جدول اندازه فهرست:
+\begin{center}
+\begin{latin}
+\begin{table}[h]
+	\centering
+	\hspace{-2.5cm}
+	\begin{tabular}{|l|c|}
+		\hline
+		\multicolumn{1}{|l|}{\textbf{Structure}} &
+		\multicolumn{1}{|l|}{\textbf{Size / Count}} \\
+		\hline
+		Vocabulary size & 62856 \\
+		\hline
+		Number of postings & 10788\\
+		\hline
+		Average document vector length & 5.81 \\
+		\hline
+		Maximum TF–IDF weight & 6.31\\
+		\hline
+		Minimum non-zero TF–IDF weight & 0.03\\
+		\hline
+	\end{tabular}
+\end{table}
+\end{latin}
+\end{center}
+\vspace{5cm}
+۳. نتایج پرس‌وجو ها:
+\begin{latin}
+	\begin{flushleft}
+		\includegraphics[width=0.5\textwidth]{1.png}
+		\includegraphics[width=0.49\textwidth]{2.png} \\[0.5cm]
+		\includegraphics[width=0.5\textwidth]{3.png}
+		\includegraphics[width=0.49\textwidth]{4.png} \\[0.5cm]
+	\end{flushleft}
+\end{latin}
+
+۴. میزان دقت پرس‌وجو ها:
+
+\begin{latin}
+	\begin{table}[h]
+		\centering
+		\hspace{-2.5cm}
+		\begin{tabular}{|l|c|}
+			\hline
+			\multicolumn{1}{|l|}{\textbf{Query}} &
+			\multicolumn{1}{|l|}{\textbf{Precision@10}} \\
+			\hline
+			oil price increase in international markets & 0.7 \\
+			\hline
+			bank mergers and acquisition news & 0.5 \\
+			\hline
+			U.S. interest rate policy changes & 0.2 \\
+			\hline
+			agricultural wheat production forecasts & 0.3 \\
+			\hline
+			economic growth in Asia during 1980s & 0.1 \\
+			\hline
+			gold trading and mining companies & 1.0 \\
+			\hline
+			export regulations for electronics industry & 0.2 \\
+			\hline
+			stock market crash predictions & 0.2 \\
+			\hline
+			currency exchange fluctuations in Europe & 0.3 \\
+			\hline
+			trade agreements between Japan and the U.S. & 0.3 \\
+			\hline
+		\end{tabular}
+	\end{table}
+\end{latin}
+\vspace{0.5cm}
+
+۵. ارزیابی زمان پاسخ:
+\begin{latin}
+	\begin{table}[h]
+		\centering
+		\hspace{-2.5cm}
+		\begin{tabular}{|l|c|}
+			\hline
+			\multicolumn{1}{|l|}{\textbf{Query}} &
+			\multicolumn{1}{|l|}{\textbf{Result Time (Second)}} \\
+			\hline
+			oil price increase in international markets & 2.8056 \\
+			\hline
+			bank mergers and acquisition news & 2.8923 \\
+			\hline
+			U.S. interest rate policy changes & 2.8094 \\
+			\hline
+			agricultural wheat production forecasts & 2.9190 \\
+			\hline
+			economic growth in Asia during 1980s & 2.8580 \\
+			\hline
+			gold trading and mining companies & 2.8039 \\
+			\hline
+			export regulations for electronics industry & 2.8515 \\
+			\hline
+			stock market crash predictions & 2.8242 \\
+			\hline
+			currency exchange fluctuations in Europe & 2.8271 \\
+			\hline
+			trade agreements between Japan and the U.S. & 2.9200 \\
+			\hline
+			Mean & 2.8434 \\
+			\hline
+		\end{tabular}
+	\end{table}
+\end{latin}
+
+\begin{center}
+\begin{tikzpicture}
+	\begin{axis}[
+		grid=major,
+		xlabel={Query Length},
+		ylabel={Response Time},
+		]
+		
+		\addplot[
+		color=red,
+		mark=*,
+		thick
+		] 
+		coordinates {
+			(4,2.8716)
+			(5,2.83684)
+			(6,2.8318)
+			(7,2.92)
+		};
+	\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\end{document}
+
